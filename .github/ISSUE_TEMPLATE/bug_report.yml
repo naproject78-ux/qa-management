@@ -1,0 +1,63 @@
+name: "Laporan Bug Baru (QA)"
+description: "Gunakan formulir ini saat menemukan error di Website, Aplikasi, atau fitur AI/ML"
+title: "[Bug][Nama Fitur] Deskripsi singkat masalah"
+labels: ["Bug"]
+body:
+  - type: dropdown
+    id: role
+    attributes:
+      label: "Ditujukan ke Role Siapa?"
+      options:
+        - "Software Engineer (Web / Aplikasi / API)"
+        - "ML Engineer (Hasil Prediksi / Model AI)"
+        - "UI/UX Designer (Tampilan Beda dengan Figma / Berantakan di HP)"
+        - "DevOps Engineer (Server Staging Mati / 502 / 504 / SSL)"
+        - "System Analyst (Alur Bisnis Rancu)"
+        - "Marketing Analyst (Tracking / Halaman Kampanye)"
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: "Tingkat Keparahan (Priority)"
+      options:
+        - "Urgent (Fitur utama mati / tidak bisa lanjut)"
+        - "High (Fitur error dan harus beres sebelum rilis)"
+        - "Medium (Fungsi/tampilan terganggu tapi masih ada jalan lain)"
+        - "Low (Masalah kecil / tampilan minor)"
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: "Halaman / URL & Perangkat"
+      placeholder: "Contoh: https://staging.contoh.com/login | Chrome Linux Mint / HP Android"
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Langkah Memunculkan Error (Steps to Reproduce)"
+      value: |
+        1. Buka halaman ...
+        2. Isi kolom ...
+        3. Klik tombol ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Hasil yang Seharusnya (Expected)"
+      placeholder: "Contoh: Berhasil simpan data dan pindah ke Dashboard"
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: "Hasil yang Terjadi Sekarang (Actual)"
+      placeholder: "Contoh: Muncul pesan Error 500 di layar / tombol tidak merespons"
+    validations:
+      required: true
+  - type: textarea
+    id: proof
+    attributes:
+      label: "Bukti Screenshot / Rekaman Layar / Log F12 Network"
+      placeholder: "Drag & drop gambar screenshot dari Flameshot ke kotak ini"
