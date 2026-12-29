@@ -1,0 +1,27 @@
+name: "Daftar Ceklis Test Case Fitur"
+description: "Gunakan formulir ini untuk mencicil skenario pengujian fitur baru"
+title: "[Test Case] Pengujian Fitur: "
+labels: ["Test Case", "QA"]
+body:
+  - type: input
+    id: ref
+    attributes:
+      label: "Link Acuan (Figma UI/UX & Dokumen System Analyst)"
+      placeholder: "Tempel link Figma atau PRD di sini"
+  - type: textarea
+    id: positive
+    attributes:
+      label: "Skenario Normal (Positive Case)"
+      value: |
+        - [ ] Input data lengkap & valid -> Berhasil
+        - [ ] Tampilan sesuai desain Figma di layar Laptop (Desktop)
+        - [ ] Tampilan rapi & tombol aman di layar HP (Mobile)
+  - type: textarea
+    id: negative
+    attributes:
+      label: "Skenario Uji Error (Negative Case)"
+      value: |
+        - [ ] Kolom wajib dikosongkan -> Muncul pesan peringatan yang benar
+        - [ ] Input format salah / karakter aneh / file terlalu besar -> Ditolak dengan aman (bukan Error 500)
+        - [ ] Klik tombol berkali-kali dengan cepat -> Data tidak dobel
+        - [ ] Cek F12 (Console & Network) -> Tidak ada error merah tersembunyi
